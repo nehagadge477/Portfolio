@@ -1,583 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neha Gadge's portfolio showcasing data analytics projects, technical skills and education.">
+    <meta name="theme-color" content="#0f172a">
     <title>Neha Gadge | Data Analyst Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- ================= Loader ================= -->
-
-    <div id="loader">
+    <div id="loader" aria-label="Loading portfolio">
         <div class="spinner"></div>
     </div>
 
-    <!-- ================= Navbar ================= -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="#home" aria-label="Neha Gadge home">
+            <i class="fa-solid fa-chart-column"></i> Neha Gadge
+        </a>
 
-    <nav>
-
-        <div class="logo">
-            <i class="fa-solid fa-chart-column"></i>
-            Neha Gadge
-        </div>
-
-        <ul>
-
-            <li><a href="#home">Home</a></li>
-
-            <li><a href="#about">About</a></li>
-
-            <li><a href="#projects">Projects</a></li>
-
-            <li><a href="#skills">Skills</a></li>
-
-            <li><a href="#experience">Experience</a></li>
-
-            <li><a href="#education">Education</a></li>
-
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-
-        <button id="themeToggle">
-            🌙
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="navLinks">
+            <i class="fa-solid fa-bars"></i>
         </button>
 
+        <ul id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle theme">🌙</button>
     </nav>
 
-    <!-- ================= Hero ================= -->
-
-    <header id="home">
-
+    <header id="home" class="hero">
         <div class="hero-left">
-
             <h3>Hello 👋</h3>
-
-            <h1>
-                I'm
-                <span>Neha Gadge</span>
-            </h1>
-
-            <h2 id="typing"></h2>
-
+            <h1>I'm <span>Neha Gadge</span></h1>
+            <h2 id="typing" aria-live="polite"></h2>
             <p>
-
-                Passionate Data Analyst with hands-on experience in
-                <strong>Power BI, SQL, Python, Excel, Pandas and Data Visualization.</strong>
-
-                I transform raw data into interactive dashboards and meaningful
-                business insights.
-
+                B.Tech Computer Science graduate interested in data analytics
+                and artificial intelligence. I use Python, SQL, Power BI and Excel
+                to explore datasets, build visualizations and communicate useful insights.
             </p>
 
             <div class="hero-buttons">
-
                 <a href="#projects" class="btn">
-
-                    <i class="fa-solid fa-folder-open"></i>
-
-                    View Projects
-
+                    <i class="fa-solid fa-folder-open"></i> View Projects
                 </a>
-
-                <a href="Neha_Gadge_Resume.pdf"
-                    class="btn btn-outline"
-                    download>
-
-                    <i class="fa-solid fa-download"></i>
-
-                    Resume
-
+                <a href="Neha_Gadge_Resume.pdf" class="btn btn-outline" download>
+                    <i class="fa-solid fa-download"></i> Download Resume
                 </a>
-
             </div>
 
             <div class="social-icons">
-
-                <a href="https://github.com/nehagadge477" target="_blank">
-
+                <a href="https://github.com/nehagadge477" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <i class="fab fa-github"></i>
-
                 </a>
-
-                <a href="https://linkedin.com/in/neha-gadge-350153367"
-                    target="_blank">
-
+                <a href="https://linkedin.com/in/neha-gadge-350153367" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <i class="fab fa-linkedin"></i>
-
                 </a>
-
-                <a href="mailto:nehagadge477@gmail.com">
-
+                <a href="mailto:nehagadge477@gmail.com" aria-label="Email">
                     <i class="fa-solid fa-envelope"></i>
-
                 </a>
-
             </div>
-
         </div>
 
         <div class="hero-right">
-
             <div class="profile-card">
-
-                <img src="imgProfile.png"
-                    alt="Neha Gadge">
-
+                <img src="imgProfile.png" alt="Portrait of Neha Gadge"
+                     onerror="this.closest('.profile-card').classList.add('image-missing'); this.remove();">
+                <span class="profile-fallback"><i class="fa-solid fa-user"></i></span>
             </div>
-
         </div>
-
     </header>
 
-    <!-- ================= About ================= -->
+    <main>
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-container">
+                <article class="about-card">
+                    <i class="fa-solid fa-user"></i>
+                    <h3>Who Am I?</h3>
+                    <p>
+                        I am a B.Tech graduate in Computer Science Engineering
+                        with an interest in data analytics, problem-solving and
+                        learning how data can support better decisions.
+                    </p>
+                </article>
 
-    <section id="about">
+                <article class="about-card">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>Career Goal</h3>
+                    <p>
+                        I am looking for an entry-level opportunity where I can
+                        apply my analytical skills, learn from experienced teams
+                        and contribute to data-driven projects.
+                    </p>
+                </article>
 
-        <h2 class="section-title">
-            About Me
-        </h2>
-
-        <div class="about-container">
-
-            <div class="about-card">
-
-                <i class="fa-solid fa-user"></i>
-
-                <h3>Who Am I?</h3>
-
-                <p>
-
-                     B.Tech Computer Science Engineering student
-                        with a strong interest in Data Analytics.
-
-                    I enjoy building interactive dashboards and solving
-                    business problems using data.
-
-                </p>
-
+                <article class="about-card">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>What I Work With</h3>
+                    <p>
+                        Python, SQL, Power BI, Excel, Pandas, NumPy,
+                        DAX, Power Query and data visualization.
+                    </p>
+                </article>
             </div>
+        </section>
 
-            <div class="about-card">
-
-                <i class="fa-solid fa-lightbulb"></i>
-
-                <h3>Career Goal</h3>
-
-                <p>
-
-                    Looking for opportunities as a Data Analyst where I can
-                    apply Power BI, SQL, Python and Excel to create
-                    meaningful business insights.
-
-                </p>
-
+        <section class="stats" aria-label="Portfolio highlights">
+            <div class="stat">
+                <i class="fa-solid fa-diagram-project"></i>
+                <h2 class="counter" data-target="2">0</h2>
+                <p>Featured Projects</p>
             </div>
-
-            <div class="about-card">
-
-                <i class="fa-solid fa-laptop-code"></i>
-
-                <h3>Technologies</h3>
-
-                <p>
-
-                    Power BI
-
-                    • SQL
-
-                    • Python
-
-                    • Excel
-
-                    • Pandas
-
-                    • NumPy
-
-                    • GitHub
-
-                </p>
-
+            <div class="stat">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2> B.Tech </h2>
+                <p>Computer Science Graduate</p>
             </div>
+            <div class="stat">
+                <i class="fa-solid fa-chart-line"></i>
+                <h2>Learning</h2>
+                <p>Data Science &amp; AI/ML</p>
+            </div>
+        </section>
 
-        </div>
+        <section id="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="project-container">
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Projects/Insurance-Data-Analysis/Dashboard.png"
+                             alt="Insurance data analysis dashboard"
+                             loading="lazy"
+                             onerror="this.closest('.project-image').classList.add('image-missing'); this.remove();">
+                        <span class="image-fallback"><i class="fa-solid fa-chart-pie"></i><br>Insurance Dashboard Preview</span>
+                    </div>
+                    <div class="project-content">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Insurance Data Analysis Dashboard</h3>
+                        <p>
+                            An interactive Power BI dashboard exploring insurance
+                            policies, premium and claim amounts, customer demographics
+                            and business performance.
+                        </p>
+                        <div class="tech" aria-label="Technologies used">
+                            <span>Power BI</span><span>DAX</span><span>Excel</span>
+                        </div>
+                        <div class="project-btn">
+                            <a href="https://github.com/nehagadge477/Portfolio/tree/main/Projects/Insurance-Data-Analysis"
+                               class="btn" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="Projects/Insurance-Data-Analysis/Dashboard.png"
+                               class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-image"></i> View Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-    </section>
-
-    <!-- ================= Stats ================= -->
-
-    <section class="stats">
-
-        <div class="stat">
-
-            <i class="fa-solid fa-diagram-project"></i>
-
-            <h2 class="counter" data-target="2">
-                0
-            </h2>
-
-            <p>
-
-                Completed Projects
-
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="Projects/UPI-Transaction-Analysis/Dashboard.png"
+                             alt="UPI transaction analysis dashboard"
+                             loading="lazy"
+                             onerror="this.closest('.project-image').classList.add('image-missing'); this.remove();">
+                        <span class="image-fallback"><i class="fa-solid fa-money-bill-transfer"></i><br>UPI Dashboard Preview</span>
+                    </div>
+                    <div class="project-content">
+                        <h3><i class="fa-solid fa-credit-card"></i> UPI Transaction Analysis</h3>
+                        <p>
+                            A Power BI dashboard exploring UPI payment activity,
+                            bank performance, transaction trends, merchant patterns
+                            and payment insights.
+                        </p>
+                        <div class="tech" aria-label="Technologies used">
+                            <span>Power BI</span><span>SQL</span><span>Excel</span>
+                        </div>
+                        <div class="project-btn">
+                            <a href="https://github.com/nehagadge477/Portfolio/tree/main/Projects/UPI-Transaction-Analysis"
+                               class="btn" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="Projects/UPI-Transaction-Analysis/Dashboard.png"
+                               class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-image"></i> View Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="section-note">
+                Dashboard preview links open the image stored in this portfolio.
+                Replace them with published Power BI links if you later publish interactive reports.
             </p>
+        </section>
 
-        </div>
-
-        <div class="stat">
-
-            <i class="fa-solid fa-code"></i>
-
-            <h2 class="counter"
-                data-target="10">
-
-                0
-
-            </h2>
-
-            <p>
-
-                Technical Skills
-
-            </p>
-
-        </div>
-
-        <div class="stat">
-
-            <i class="fa-solid fa-award"></i>
-
-            <h2 class="counter"
-                data-target="4">
-
-                0
-
-            </h2>
-
-            <p>
-
-                Certifications
-
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- Projects Section Starts Here -->
-  <!-- ================= Projects ================= -->
-
-<section id="projects">
-
-    <h2 class="section-title">Featured Projects</h2>
-
-    <div class="project-container">
-
-        <!-- Insurance -->
-
-        <div class="project-card">
-
-            <img src="Projects/Insurance-Data-Analysis/Dashboard.png"
-                alt="Insurance Dashboard">
-
-            <div class="project-content">
-
-                <h3>🛡 Insurance Data Analysis Dashboard</h3>
-
-                <p>
-
-                    Interactive Power BI dashboard for analyzing
-                    insurance policies, premium amount,
-                    claim amount, customer demographics
-                    and business performance.
-
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-groups">
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-chart-column"></i> Data Analytics</h3>
+                    <div class="skill-list">
+                        <span>Power BI</span><span>SQL</span><span>Excel</span>
+                        <span>DAX</span><span>Power Query</span><span>Data Visualization</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3><i class="fa-brands fa-python"></i> Programming &amp; Libraries</h3>
+                    <div class="skill-list">
+                        <span>Python</span><span>Pandas</span><span>NumPy</span>
+                        <span>Matplotlib</span><span>Seaborn</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-brain"></i> Currently Learning</h3>
+                    <div class="skill-list">
+                        <span>Machine Learning</span><span>Deep Learning</span><span>PyTorch</span>
+                    </div>
+                </div>
+                <p class="section-note">
+                    Skills are listed as tools and learning areas, not as self-assigned proficiency scores.
                 </p>
-
-                <div class="tech">
-
-                    <span>Power BI</span>
-
-                    <span>DAX</span>
-
-                    <span>Excel</span>
-
-                </div>
-
-                <div class="project-btn">
-
-                    <a href="https://github.com/nehagadge477/Portfolio/tree/main/Projects/Insurance-Data-Analysis"
-                        target="_blank"
-                        class="btn">
-
-                        <i class="fab fa-github"></i>
-
-                        GitHub
-
-                    </a>
-
-                    <a href="#"
-                        class="btn btn-outline">
-
-                        <i class="fa-solid fa-play"></i>
-
-                        Demo
-
-                    </a>
-
-                </div>
-
             </div>
+        </section>
 
-        </div>
-
-
-
-        <!-- UPI -->
-
-        <div class="project-card">
-
-            <img src="Projects/UPI-Transaction-Analysis/Dashboard.png"
-                alt="UPI Dashboard">
-
-            <div class="project-content">
-
-                <h3>💳 UPI Transaction Analysis</h3>
-
-                <p>
-
-                    Power BI dashboard analysing
-                    UPI payments,
-                    bank performance,
-                    transaction trends,
-                    merchants
-                    and payment insights.
-
-                </p>
-
-                <div class="tech">
-
-                    <span>Power BI</span>
-
-                    <span>SQL</span>
-
-                    <span>Excel</span>
-
-                </div>
-
-                <div class="project-btn">
-
-                    <a href="https://github.com/nehagadge477/Portfolio/tree/main/Projects/UPI-Transaction-Analysis"
-                        target="_blank"
-                        class="btn">
-
-                        <i class="fab fa-github"></i>
-
-                        GitHub
-
-                    </a>
-
-                    <a href="#"
-                        class="btn btn-outline">
-
-                        <i class="fa-solid fa-play"></i>
-
-                        Demo
-
-                    </a>
-
-                </div>
-
+        <section id="experience">
+            <h2 class="section-title">Experience &amp; Practical Exposure</h2>
+            <div class="timeline">
+                <article class="timeline-box">
+                    <h3>Data Analysis Support</h3>
+                    <p class="experience-note">Practical exposure</p>
+                    <p>
+                        Gained exposure to reporting, data management, Excel analysis
+                        and documentation while working with Mayur Sir.
+                    </p>
+                </article>
             </div>
+        </section>
 
-        </div>
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <article class="edu-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>B.Tech in Computer Science Engineering</h3>
+                <p>RTM Nagpur University</p>
+                <p>Completed</p>
+            </article>
+        </section>
 
-    </div>
-
-</section>
-
-<!-- ================= Skills ================= -->
-
-<section id="skills">
-
-    <h2 class="section-title">
-
-        Technical Skills
-
-    </h2>
-
-    <canvas id="skillsChart"></canvas>
-
-    <div class="skill-list">
-
-        <span>Power BI</span>
-
-        <span>SQL</span>
-
-        <span>Python</span>
-
-        <span>Excel</span>
-
-        <span>Pandas</span>
-
-        <span>NumPy</span>
-
-        <span>DAX</span>
-
-        <span>Power Query</span>
-
-        <span>GitHub</span>
-
-        <span>Data Visualization</span>
-
-    </div>
-
-</section>
-
-<!-- ================= Experience ================= -->
-
-<section id="experience">
-
-    <h2 class="section-title">
-
-        Experience
-
-    </h2>
-
-    <div class="timeline">
-
-        <div class="timeline-box">
-
-            
-
-            <h4>
-
-                Data Analysis Support
-
-            </h4>
-
-            <p>
-
-                Assisted in reporting,
-                data management,
-                Excel analysis
-                and documentation
-                while working with Mayur Sir.
-
+        <section id="contact">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="contact-intro">
+                I am open to entry-level opportunities, project discussions and learning collaborations.
             </p>
+            <div class="contact-container">
+                <a href="mailto:nehagadge477@gmail.com">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+                <a href="https://github.com/nehagadge477" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/in/neha-gadge-350153367" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </section>
+    </main>
 
-        </div>
+    <footer>
+        <p>© <span id="year">2026</span> Neha Gadge | Data Analyst Portfolio</p>
+    </footer>
 
-    </div>
-
-</section>
-
-<!-- ================= Education ================= -->
-
-<section id="education">
-
-    <h2 class="section-title">
-
-        Education
-
-    </h2>
-
-    <div class="edu-card">
-
-        <h3>
-
-            B.Tech Computer Science Engineering
-
-        </h3>
-
-        <p>
-
-            RTM Nagpur University
-
-        </p>
-
-        <p>
-
-            Completed B.Tech
-
-        </p>
-
-    </div>
-
-</section>
-
-<!-- ================= Contact ================= -->
-
-<section id="contact">
-
-    <h2 class="section-title">
-
-        Contact Me
-
-    </h2>
-
-    <div class="contact-container">
-
-        <a href="mailto:nehagadge477@gmail.com">
-
-            <i class="fa-solid fa-envelope"></i>
-
-            Email
-
-        </a>
-
-        <a href="https://github.com/nehagadge477"
-            target="_blank">
-
-            <i class="fab fa-github"></i>
-
-            GitHub
-
-        </a>
-
-        <a href="https://linkedin.com/in/neha-gadge-350153367"
-            target="_blank">
-
-            <i class="fab fa-linkedin"></i>
-
-            LinkedIn
-
-        </a>
-
-    </div>
-
-</section>
-
-<!-- ================= Footer ================= -->
-
-<footer>
-
-    <p>
-
-        © 2026 Neha Gadge
-
-        | Data Analyst Portfolio
-
-    </p>
-
-</footer>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
-
 </html>
